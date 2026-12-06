@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://canidt0cawt8x"]
+
+[ext_resource type="Script" uid="uid://bcdtr2tdakew6" path="res://scenes/combat_actions.gd" id="1_mipoh"]
+[ext_resource type="Theme" uid="uid://odxhtj5tlb2f" path="res://resources/button_theme.tres" id="2_g6lq0"]
+
+[node name="CombatActions" type="HBoxContainer" unique_id=1698344848]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -90.5
+offset_top = -40.0
+offset_right = 90.5
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_mipoh")
+
+[node name="MoveButton" type="Button" parent="." unique_id=363796067]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+theme = ExtResource("2_g6lq0")
+text = "Move"
+
+[node name="AttackButton" type="Button" parent="." unique_id=1443798853]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+theme = ExtResource("2_g6lq0")
+keep_pressed_outside = true
+text = "Attack"
+
+[node name="EndTurnButton" type="Button" parent="." unique_id=1078295940]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+theme = ExtResource("2_g6lq0")
+text = "End Turn"

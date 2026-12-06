@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dab5tnnu771a1"]
+
+[ext_resource type="Script" uid="uid://c2pvklx5potiy" path="res://scenes/units/combat_trigger.gd" id="1_1xgvt"]
+
+[node name="CombatTrigger" type="Area2D" unique_id=1985531474]
+collision_layer = 4
+collision_mask = 2
+input_pickable = false
+script = ExtResource("1_1xgvt")

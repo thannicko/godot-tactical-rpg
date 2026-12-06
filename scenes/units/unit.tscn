@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://ejj15n6bnq5c"]
+
+[ext_resource type="Script" uid="uid://3a1w4vrr2ap" path="res://scenes/units/unit.gd" id="1_k673f"]
+[ext_resource type="Script" uid="uid://tlygn5di3bo8" path="res://scenes/grid/grid_movement.gd" id="3_1jvru"]
+[ext_resource type="Texture2D" uid="uid://c7ou7meik0s1v" path="res://assets/placeholder_thumbnail.png" id="3_vewqn"]
+[ext_resource type="Resource" uid="uid://dfd1knfpq4k08" path="res://resources/grid.tres" id="4_gic7v"]
+[ext_resource type="Script" uid="uid://chv1m5611d2wf" path="res://scenes/units/click_selector.gd" id="4_mgebg"]
+[ext_resource type="SpriteFrames" uid="uid://cacbg88h2drpg" path="res://scenes/units/sprites/player.tres" id="5_mgebg"]
+[ext_resource type="Script" uid="uid://buq3gtteovvw2" path="res://scenes/units/path_follower.gd" id="5_rk2mp"]
+[ext_resource type="Script" uid="uid://c2j0pfikyxnuo" path="res://scenes/units/animation.gd" id="7_44d7s"]
+[ext_resource type="Script" uid="uid://dno0ebrxqdqvt" path="res://scenes/units/points_component.gd" id="8_fe0lq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1kaki"]
+size = Vector2(16, 16)
+
+[node name="Unit" type="Node2D" unique_id=153679701]
+script = ExtResource("1_k673f")
+sprites = ExtResource("5_mgebg")
+thumbnail = ExtResource("3_vewqn")
+
+[node name="GridMovement" type="Node" parent="." unique_id=1004049153 node_paths=PackedStringArray("unit", "raycast")]
+script = ExtResource("3_1jvru")
+unit = NodePath("..")
+raycast = NodePath("../RayCast2D")
+grid = ExtResource("4_gic7v")
+
+[node name="ClickSelector" type="Node" parent="." unique_id=1360175611 node_paths=PackedStringArray("collision")]
+script = ExtResource("4_mgebg")
+collision = NodePath("../SelectionArea")
+
+[node name="PathFollower" type="Node" parent="." unique_id=311835822 node_paths=PackedStringArray("movement")]
+script = ExtResource("5_rk2mp")
+movement = NodePath("../GridMovement")
+
+[node name="Animation" type="Node" parent="." unique_id=603617856 node_paths=PackedStringArray("movement", "sprite")]
+script = ExtResource("7_44d7s")
+movement = NodePath("../GridMovement")
+sprite = NodePath("../AnimatedSprite2D")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1265736878]
+script = ExtResource("8_fe0lq")
+
+[node name="ManaComponent" type="Node" parent="." unique_id=1300727977]
+script = ExtResource("8_fe0lq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1002791206]
+sprite_frames = ExtResource("5_mgebg")
+animation = &"down"
+frame = 2
+frame_progress = 0.7454538
+
+[node name="SelectionArea" type="Area2D" parent="." unique_id=763949247]
+collision_layer = 2
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SelectionArea" unique_id=1666511532]
+shape = SubResource("RectangleShape2D_1kaki")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1690306564]
+collision_mask = 3
+collide_with_areas = true
