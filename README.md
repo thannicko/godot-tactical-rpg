@@ -2,6 +2,14 @@
 
 A minimal setup for tactical rpg in Godot.
 
+![Alt Text](./Demo.gif)
+
+This supports:
+* Unit with various move ranges, move speed, and attack ranges.
+* Pathfinding with terrain cost.
+* A simple combat state machine where units can take their turn.
+* Basic stats HUD for the player.
+
 Credits:
 * Placeholder art by EsotericOdyssey
 * Pixel font by [GafxKid](https://grafxkid.itch.io/at01)
