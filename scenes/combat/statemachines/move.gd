@@ -1,6 +1,5 @@
 extends CombatState
 
-var found_path: PackedVector2Array
 var movement: MovementRange
 
 func entry() -> void:
@@ -14,19 +13,16 @@ func entry() -> void:
 func process(_delta : float):
 	var goal = state_machine.cursor.grid_position
 	if movement.cost_so_far.has(goal):
-		found_path = state_machine.pathfinding.find_path_with_range(movement, state_machine.active_unit.grid_position, goal)
+		state_machine.found_path = state_machine.pathfinding.find_path_with_range(movement, state_machine.active_unit.grid_position, goal)
 	else:
-		found_path.clear()
-	state_machine.path_highlighter.highlight(found_path)
+		state_machine.found_path.clear()
+	state_machine.path_highlighter.highlight(state_machine.found_path)
 
 
 func _on_cell_selected(_cell: Vector2i) -> void:
-	if found_path.is_empty():
+	if state_machine.found_path.is_empty():
 		return
-	state_machine.active_unit.follow(found_path)
-	await state_machine.active_unit.path_followed
-	state_machine.tracker.did(ActionsTracker.Type.MOVE)
-	state_machine.transition_to("WaitAction")
+	state_machine.transition_to("Moving")
 
 
 func end_turn_if_requested(type: ActionsTracker.Type) -> void:
@@ -36,8 +32,8 @@ func end_turn_if_requested(type: ActionsTracker.Type) -> void:
 
 
 func exit() -> void:
-	found_path.clear()
 	state_machine.walkable_highlighter.clear()
 	state_machine.path_highlighter.clear()
 	EventBus.action_requested.disconnect(end_turn_if_requested)
 	state_machine.cursor.cell_selected.disconnect(_on_cell_selected)
+	state_machine.tracker.did(ActionsTracker.Type.MOVE)

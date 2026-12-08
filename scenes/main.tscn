@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://d0ugn3tk4223p" path="res://scenes/combat/statemachines/wait_action.gd" id="18_gqmmt"]
 [ext_resource type="Script" uid="uid://o4f3my53pqac" path="res://scenes/combat/statemachines/move.gd" id="19_yc10j"]
 [ext_resource type="Script" uid="uid://swem4rnell6k" path="res://scenes/combat/statemachines/attack.gd" id="20_jscy8"]
+[ext_resource type="Script" uid="uid://otx1saoayfjy" path="res://scenes/combat/statemachines/moving.gd" id="20_og1vs"]
 [ext_resource type="Script" uid="uid://bhccto0rg60uk" path="res://scenes/combat/statemachines/turn_end.gd" id="21_pm3ni"]
 [ext_resource type="PackedScene" uid="uid://canidt0cawt8x" path="res://scenes/ui/combat_actions.tscn" id="24_y6deb"]
 [ext_resource type="Script" uid="uid://c34ksn0q71ebl" path="res://scenes/ui/stats_panel_spawner.gd" id="27_2f3dj"]
@@ -181,6 +182,10 @@ metadata/_custom_type_script = "uid://dn3dvivoowufa"
 
 [node name="Move" type="Node" parent="CombatStateMachine" unique_id=1138717368]
 script = ExtResource("19_yc10j")
+metadata/_custom_type_script = "uid://r7vrwoqhp1fv"
+
+[node name="Moving" type="Node" parent="CombatStateMachine" unique_id=873985321]
+script = ExtResource("20_og1vs")
 metadata/_custom_type_script = "uid://r7vrwoqhp1fv"
 
 [node name="Attack" type="Node" parent="CombatStateMachine" unique_id=957934327]

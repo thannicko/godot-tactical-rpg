@@ -16,3 +16,4 @@ var active_unit: Unit
 
 var tracker := ActionsTracker.new()
 var round_counter: int = 1 # One-indexed counter
+var found_path: PackedVector2Array
